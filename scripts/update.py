@@ -4,7 +4,7 @@ import re
 import sys
 from pathlib import Path
 
-release = json.load(sys.stdin)
+release = json.load(sys.stdin.buffer)
 tag = release["tag_name"]
 if release["draft"] or release["prerelease"] or not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag):
     raise SystemExit("Expected a stable vX.Y.Z release")
@@ -43,4 +43,4 @@ cask = f'''cask "clashlite" do
   app "Clash Lite.app"
 end
 '''
-Path("Casks/clashlite.rb").write_text(cask, encoding="utf-8")
+Path("Casks/clashlite.rb").write_bytes(cask.encode())

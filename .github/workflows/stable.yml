@@ -19,7 +19,7 @@ jobs:
       changed: ${{ steps.generate.outputs.changed }}
       digest: ${{ steps.generate.outputs.digest }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - id: generate
@@ -34,11 +34,12 @@ jobs:
     needs: prepare
     if: github.event_name != 'schedule' || needs.prepare.outputs.changed == 'true'
     strategy:
+      fail-fast: false
       matrix:
         os: [macos-15, macos-15-intel]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Generate and verify candidate
@@ -58,7 +59,7 @@ jobs:
           app="/Applications/Clash Lite.app"
           for exe in clashlite concord; do
             test -x "$app/Contents/MacOS/$exe"
-            lipo -verify_arch "$(uname -m)" "$app/Contents/MacOS/$exe"
+            lipo "$app/Contents/MacOS/$exe" -verify_arch "$(uname -m)"
           done
           codesign --verify --deep --strict "$app"
           brew uninstall --cask clashlite/tap/clashlite
@@ -71,7 +72,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Publish only the tested manifest
         env:
           GH_TOKEN: ${{ github.token }}
