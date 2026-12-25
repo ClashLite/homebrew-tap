@@ -26,7 +26,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api repos/ClashLite/Clash-Lite/releases/latest | python3 scripts/update.py
+          gh api --paginate --slurp repos/ClashLite/Clash-Lite/releases?per_page=100 | python3 scripts/update.py
           echo "digest=$(sha256sum Casks/clashlite.rb | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           if ! git diff --quiet -- Casks/clashlite.rb; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
 
@@ -47,7 +47,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api repos/ClashLite/Clash-Lite/releases/latest | python3 scripts/update.py
+          gh api --paginate --slurp repos/ClashLite/Clash-Lite/releases?per_page=100 | python3 scripts/update.py
           echo "${{ needs.prepare.outputs.digest }}  Casks/clashlite.rb" | shasum -a 256 -c -
       - name: Install, check and uninstall the cask
         env:
@@ -77,7 +77,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api repos/ClashLite/Clash-Lite/releases/latest | python3 scripts/update.py
+          gh api --paginate --slurp repos/ClashLite/Clash-Lite/releases?per_page=100 | python3 scripts/update.py
           echo "${{ needs.prepare.outputs.digest }}  Casks/clashlite.rb" | sha256sum -c -
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
