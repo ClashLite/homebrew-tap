@@ -10,7 +10,7 @@ cask "clashlite" do
   desc "Lightweight desktop proxy client powered by Concord"
   homepage "https://github.com/ClashLite/Clash-Lite/"
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Clash Lite.app"
 end
