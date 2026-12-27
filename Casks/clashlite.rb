@@ -1,9 +1,9 @@
 cask "clashlite" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.6.0"
-  sha256 arm:   "71a1852a9c90c46e9963aaa7690abe40603ab323d1755f3fcb83d689c13fb5d9",
-         intel: "665ebaf0cd26285c23b18fbc094ff05352d2f4fb3ae0227398120d2b89ca3364"
+  version "0.6.1"
+  sha256 arm:   "df37fe0decaf849063f09d1d24b2efb7063e632a268088d32e42a65651e538f5",
+         intel: "f788e593f6ddaab94dea3ae3b85f18346b0757f45fa76e7ce65b64eedd343bb2"
 
   url "https://github.com/ClashLite/Clash-Lite/releases/download/v#{version}/ClashLite-#{version}-macos-#{arch}.dmg"
   name "Clash Lite"
